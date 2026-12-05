@@ -160,6 +160,7 @@ systemctl is-enabled unattended-upgrades apt-daily.timer apt-daily-upgrade.timer
      - `voron_<x>_moonraker.conf` → `~/printer_data/config/moonraker.conf`
      - `voron_<x>_My_Macros.cfg` → `~/printer_data/config/My_Macros.cfg`
    - В `printer.cfg` задаются индивидуальные `canbus_uuid` для `[mcu]` и `[mcu EBBCan]`.
+   - **Voron A отличается по платам**: основная плата — FYSETC Spider (STM32F446), плата головы — EBB36/42 на STM32 (CAN), экструдер BMG 50:17. Примеры ниже для Octopus Pro и платы головы RP2040 относятся к Voron B/C/D; для Voron A выбирайте STM32-профиль своей платы в `make menuconfig` и не прошивайте RP2040-бинарник.
 
 3. **Установка и прошивка через Katapult** *(референс: `https://canbus.esoterical.online/mainboard_flashing.html`)*:
    - Зависимости и клонирование Katapult (на Debian 12/13 `trixie` лучше ставить `python3-serial` и `python3-can` через `apt`, чтобы не упереться в PEP 668):
