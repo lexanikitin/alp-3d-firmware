@@ -3,7 +3,7 @@ Description=Alpaca 3D Farm — Auto-pull Firmware on Boot
 Documentation=https://github.com/lexanikitin/alp-3d-firmware
 After=network-online.target
 Wants=network-online.target
-Before=klipper.service
+Before=klipper.service KlipperScreen.service
 
 [Service]
 Type=oneshot

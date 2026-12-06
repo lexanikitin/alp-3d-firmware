@@ -96,7 +96,44 @@ sudo -u aniki env SERVICE=y BACKEND=X NETWORK=n START=0 bash "${USER_HOME}/Klipp
 # 6. Конфигурация мультипринтерного шлюза
 echo "📝 [5/6] Развертывание KlipperScreen.conf для фермы..."
 mkdir -p "${CONFIG_DIR}"
+ln -sfn "${USER_HOME}/alp-3d-firmware/ALP" "${CONFIG_DIR}/ALP"
 ln -sf "${SCRIPT_DIR}/KlipperScreen.conf" "${CONFIG_DIR}/KlipperScreen.conf"
+
+ASVC_FILE="${USER_HOME}/printer_data/moonraker.asvc"
+if [ -f "${ASVC_FILE}" ] && ! grep -qx "KlipperScreen" "${ASVC_FILE}"; then
+    echo "KlipperScreen" >> "${ASVC_FILE}"
+fi
+
+MOONRAKER_CONF="${CONFIG_DIR}/moonraker.conf"
+if [ -f "${MOONRAKER_CONF}" ] && command -v python3 >/dev/null 2>&1; then
+    python3 - "${MOONRAKER_CONF}" <<'PY'
+import sys
+
+path = sys.argv[1]
+with open(path, "r", encoding="utf-8") as f:
+    lines = f.readlines()
+
+in_section = False
+changed = False
+for idx, line in enumerate(lines):
+    stripped = line.strip()
+    if stripped.startswith("["):
+        in_section = (stripped.lower() == "[update_manager alp-3d-firmware]")
+        continue
+    if in_section and stripped.startswith("managed_services:"):
+        val = stripped.split(":", 1)[1].strip()
+        tokens = val.split()
+        if "KlipperScreen" not in tokens:
+            tokens.append("KlipperScreen")
+            lines[idx] = f"managed_services: {' '.join(tokens)}\n"
+            changed = True
+        break
+
+if changed:
+    with open(path, "w", encoding="utf-8") as f:
+        f.writelines(lines)
+PY
+fi
 
 # Перезапуск KlipperScreen
 systemctl daemon-reload

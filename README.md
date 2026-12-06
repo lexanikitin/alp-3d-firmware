@@ -58,6 +58,16 @@ type: git_repo
 
 При обновлении ветки `main` в веб-интерфейсе Mainsail загорается кнопка **Update**, по нажатию которой Klipper обновляет макросы и перезапускает службу.
 
+### Массовая раскатка из портала или по SSH (`fleet_rollout.py`)
+- Общее меню KlipperScreen для интеграции с порталом (`[menu __main alpaca_hub]`) вынесено в `ALP/common/klipperscreen_alpaca.conf` и подключено в `ALP/ender/ender_c/KlipperScreen.conf`.
+- Повседневное обновление свободных станков выполняется в 1 клик из портала `Alpaca Hub → 3D-Ферма` (через Moonraker Update API; станки в печати пропускаются автоматически).
+- Для полной раскатки по SSH (`:52122`), включая `systemd`-юниты, симлинки или изолированный перезапуск только `KlipperScreen`:
+  ```bash
+  python3 scripts/fleet_rollout.py --dry-run          # проверить статусы и коммиты
+  python3 scripts/fleet_rollout.py --ui-only          # обновить и перезапустить только KlipperScreen
+  python3 scripts/fleet_rollout.py --system           # полная синхронизация на свободных станках
+  ```
+
 ---
 
 ## 📜 Контракт макросов G-Code
