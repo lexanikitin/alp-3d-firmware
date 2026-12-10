@@ -9,7 +9,7 @@
 
 | Принтер | Hostname | IP | Платформа / Связь с MCU | Конфиг в репозитории |
 | :--- | :--- | :--- | :--- | :--- |
-| **Voron 2.4 (A)** | `ALP-VORON-A` | `10.10.10.51` | BTT CB1 / CAN `can0` (1 Mbps) | `ALP/voron/voron_a/` |
+| **Voron 2.4 (A)** | `ALP-VORON-A` | `10.10.10.51` | Orange Pi 3 LTS (Allwinner H6), Armbian `trixie` / CAN `can0` (1 Mbps) | `ALP/voron/voron_a/` |
 | **Voron 2.4 (B)** | `ALP-VORON-B` | `10.10.10.52` | BTT CB1 / CAN `can0` (1 Mbps) | `ALP/voron/voron_b/` |
 | **Voron 2.4 (C)** | `ALP-VORON-C` | `10.10.10.53` | BTT CB1 / CAN `can0` (1 Mbps) | `ALP/voron/voron_c/` |
 | **Voron 2.4 (D)** | `ALP-VORON-D` | `10.10.10.54` | BTT CB1 / CAN `can0` (1 Mbps) | `ALP/voron/voron_d/` |
@@ -21,7 +21,8 @@
 
 ## 1. Образ ОС и первый вход
 
-- Рекомендуемая ОС для BTT CB1: **Armbian / BIGTREETECH-CB1 `trixie`** (актуальные репозитории, Python 3.13, ядро `7.x`).
+- Рекомендуемая ОС: **Armbian `trixie`**. Для хостов BTT CB1 (Voron B/C/D) — BIGTREETECH-CB1; для Voron A — **Orange Pi 3 LTS** (Allwinner H6, ядро `6.12.x-sunxi64`).
+- ⚠️ Voron A на U-Boot 2026.01 стартовал только на ядре CPU0 (потеря 3 из 4 ядер). Требуется `linux-u-boot-orangepi3-lts-current` ≥ 26.11 (U-Boot 2026.10). См. `docs/incidents/2026-12-10-voron-a-uboot-smp-h6.md`.
 - При первом запуске создать пользователя **`aniki`**.
 - Убедиться, что MAC-адрес привязан в DHCP (резервация на роутере под нужный IP `10.10.10.5x`).
 
